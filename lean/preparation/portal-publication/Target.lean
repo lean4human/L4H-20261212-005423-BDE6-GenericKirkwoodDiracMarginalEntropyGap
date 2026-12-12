@@ -1,5 +1,6 @@
 import Mathlib
 
+open scoped ComplexOrder in
 def wishpool_target_prop : Prop :=
   ∀ d : ℕ, 2 ≤ d →
     let M := Matrix (Fin d) (Fin d) ℂ
@@ -33,7 +34,7 @@ def wishpool_target_prop : Prop :=
         (∀ ρ : M, isDensity ρ → isKDPositive U ρ → kdMin ≤ marginalEntropy U ρ) ∧
         pureMin < kdMin
     let leftTranslate (U : M) (V : Fin d → Fin d → ℂ) : Fin d → Fin d → ℂ :=
-      (U * (V : M) : M)
+      (U * Matrix.of V : M)
     ∃ haar : MeasureTheory.Measure (Fin d → Fin d → ℂ),
       haar Set.univ = 1 ∧ haar unitaries = 1 ∧
       (∀ U ∈ unitaries, MeasureTheory.Measure.map (leftTranslate U) haar = haar) ∧
