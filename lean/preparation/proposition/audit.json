@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included. In dimension one every pair of bases is mutually unbiased.",
+      "clause": "dimension-and-bases",
+      "conclusion": "The relative coordinates of the second basis preserve both Born laws under a simultaneous change of coordinates of the bases and the state.",
+      "definitions": "The two bases are the coordinate vectors and the columns of a square complex matrix whose adjoint times itself equals the identity.",
+      "dependencies": "Finite complex matrices and conjugate transpose express the orthonormality condition in the coordinate setup used in Appendix B.",
+      "hypotheses": "For a square complex matrix the stated condition is equivalent to unitarity and gives a complete second orthonormal basis.",
+      "nonvacuity": "The unitary group in each admitted dimension is nonempty and compact, so the normalized Haar law exists.",
+      "quantifiers": "The outer quantifier takes every natural dimension at least two, with a separate normalized probability law in each dimension.",
+      "scope_and_credit": "The Appendix B conjecture gives no finite upper bound on dimension. Dimensions two through seven describe its numerical samples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One zero overlap excludes a matrix. Some individual squared overlaps can equal the uniform value when another one differs.",
+      "clause": "eligible-overlaps",
+      "conclusion": "The failure event restricts the measured matrices to ones satisfying both overlap predicates and unitarity.",
+      "definitions": "The uniform overlap value is the inverse dimension for squared moduli, as in the mutual unbiasedness criterion.",
+      "dependencies": "The finite grid is indexed by the coordinate basis in both dimensions. The modulus-squared computation uses complex norm squared.",
+      "hypotheses": "Informational completeness requires all overlaps to be nonzero as stated after Equation Seventeen.",
+      "nonvacuity": "The squared modulus of each entry of a Haar unitary has a continuous distribution for dimensions at least two, so the eligibility conditions have full Haar measure.",
+      "quantifiers": "The nonzero condition ranges over every pair of basis indices. One pair suffices to witness that the bases are non-mutually unbiased.",
+      "scope_and_credit": "The overlap criteria come from the preprint discussion after Equation Seventeen and the mutual unbiasedness footnote on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive semidefiniteness includes singular matrices and unit trace admits rank-one projectors.",
+      "clause": "density-matrices",
+      "conclusion": "The density predicate implements the state constraints for the feasible set on the right of Equation B six.",
+      "definitions": "Complex positive semidefiniteness includes Hermiticity. The trace one condition normalizes the mass of a quantum state.",
+      "dependencies": "The target uses the Mathlib predicates for matrix positive semidefiniteness and trace, together with its separate coordinate predicate.",
+      "hypotheses": "Both indices range over the same finite basis, and the predicate leaves the matrix rank unrestricted.",
+      "nonvacuity": "The normalized identity is a density matrix with Kirkwood–Dirac coordinates given by squared overlaps divided by the dimension.",
+      "quantifiers": "The second domain ranges over every complex density matrix whose coordinates also satisfy the separate Kirkwood–Dirac condition.",
+      "scope_and_credit": "The full set of Kirkwood–Dirac positive states in the preprint supplies the domain of the second minimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The criterion includes zero entries, including the zero rows or columns in the coordinate arrays of basis states.",
+      "clause": "kd-coordinates",
+      "conclusion": "A zero imaginary part and nonnegative real part put each coordinate on the nonnegative real axis.",
+      "definitions": "The trace convention in Equation Nine uses the adjoint of the ordered projector product from Equation Seventeen. This yields the conjugated overlap times the state matrix element in the two bases.",
+      "dependencies": "The computation uses complex conjugation and finite multiplication in the coordinates of the first basis.",
+      "hypotheses": "The column of the transition matrix is the second-basis vector, so the state matrix element is the finite dot product in the target.",
+      "nonvacuity": "A projector onto a first-basis vector has possibly nonzero coordinates only in its own row, where they are squared overlaps.",
+      "quantifiers": "The positivity test is imposed for every row and column of the coordinate array for each candidate density matrix.",
+      "scope_and_credit": "Equations Nine, Twelve and Seventeen of the preprint give the coordinate convention and positivity used in Equation B six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero probability contributes zero to its entropy sum. Basis projectors can have zero marginal probabilities.",
+      "clause": "born-marginals-and-entropy",
+      "conclusion": "The objective adds the two Shannon entropies of these separate measurements using natural logarithms.",
+      "definitions": "The first probabilities are the state diagonal and the second are the diagonal after conjugating the state into the second basis.",
+      "dependencies": "Real parts give real-valued inputs to the finite Shannon sums. The negative multiplication by the real logarithm agrees with the entropy convention.",
+      "hypotheses": "For a positive semidefinite trace-one state in either orthonormal basis the diagonal entries are real and nonnegative and sum to one.",
+      "nonvacuity": "The objective is finite and continuous on the state spaces, including at zero probability, and can be evaluated at basis projectors.",
+      "quantifiers": "The two entropy sums cover every outcome of each respective basis for the same state.",
+      "scope_and_credit": "Equation Eighteen provides the marginals and Equation B six compares this marginal sum, while other parts of Appendix B study joint Kirkwood–Dirac entropy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Overall vector phase gives the same projector, and dimension two uses the same state domain as every larger dimension.",
+      "clause": "pure-minimum",
+      "conclusion": "The target substitutes the projector into the common marginal objective and expresses its attained minimum over the unit sphere.",
+      "definitions": "Multiplying the vector entries by conjugates of the corresponding second entries gives its rank-one state projector.",
+      "dependencies": "The vector normalization uses real squared norms and the projector uses complex conjugation.",
+      "hypotheses": "The sum of squared moduli must be one. The pure-side quantifier imposes no condition on the Kirkwood–Dirac coordinates.",
+      "nonvacuity": "The unit sphere is nonempty and compact in every admitted dimension. Its projector map and marginal objective are continuous.",
+      "quantifiers": "Every unit vector in the full complex coordinate space is covered. Lines twenty-eight through thirty-one use a witness and a lower bound on that entire domain.",
+      "scope_and_credit": "After Equation B ten the authors explicitly specify that the variable on the left runs through all pure states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality fails the strict comparison. A mixed feasible state may attain the right minimum.",
+      "clause": "kd-minimum-and-strict-direction",
+      "conclusion": "The attained pure-state minimum is strictly below the attained Kirkwood–Dirac nonnegative-state minimum as stated in Equation B six.",
+      "definitions": "The right feasible domain combines complex density with nonnegative Kirkwood–Dirac coordinates. Both sides use the same marginal entropy objective.",
+      "dependencies": "The objective and its feasible sets are given by the preceding target clauses, and the two bounds and the comparison use the usual order on real numbers.",
+      "hypotheses": "The extrema are encoded with attainment, and the right side allows any feasible density matrix, including mixed states.",
+      "nonvacuity": "The pure domain is a compact sphere. The right domain is compact by closedness in finite-dimensional density matrices and contains the basis projections.",
+      "quantifiers": "Each real minimum is witnessed by a feasible object and is bounded above by the objective of every object in its own domain.",
+      "scope_and_credit": "The four preprint authors posed the strict comparison and reported numerical evidence. The cited convex hull result describes the right feasible set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assertion allows exceptional eligible matrices on a zero-measure set. Matrices outside eligibility contribute no failures.",
+      "clause": "haar-probability-one",
+      "conclusion": "The final equality makes the set of eligible unitaries failing the attained strict comparison a Haar-null event.",
+      "definitions": "The measure on matrix entries is concentrated on the closed unitary group. Matrix multiplication represents its left translations.",
+      "dependencies": "The finite-dimensional matrix topology makes left translations continuous, and measure pushforward expresses the invariance of the restricted probability law.",
+      "hypotheses": "The measure has total mass one and full mass on unitaries. Its pushforward by left multiplication with any unitary equals itself.",
+      "nonvacuity": "The compact unitary group has a unique normalized left-invariant Borel measure. Its inclusion pushes that law to the matrix entry space.",
+      "quantifiers": "Every admitted dimension has a unitary-supported, left-invariant probability law, under which the eligible failures must have measure zero.",
+      "scope_and_credit": "The probability-one statement is the express conjecture after Equation B ten, where the sample dimensions are stated separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4c375c1d41efb5dbab222651c2d42e253bad38a487e12e2bee53a7a68c6f96f8",
+  "repository": "lean4human/L4H-20261212-005423-BDE6-GenericKirkwoodDiracMarginalEntropyGap",
+  "reviewer_operation": "site-review-0RVE_YUWiQbks3w8a1hQDIyv2nos875xuvx18Oul-B8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review traces the probability-one conjecture after Equation B ten to both sides of Equation B six. It checks the dimension, unitary transition, overlap conditions, density and positivity predicates, both marginals, entropy convention, attained minima, strict direction and Haar failure event against the frozen manuscript and Lean target.",
+  "source_digest": "c1d3817c0ea52eb08a18b403632e1d9186775a41c8dece0a4626df317359f730",
+  "target_id": "proposition"
+}
