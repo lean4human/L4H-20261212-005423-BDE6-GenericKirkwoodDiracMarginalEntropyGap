@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-005423-BDE6-GenericKirkwoodDiracMarginalEntropyGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix any integer $d\\ge 2$. Let $U\\in\\mathrm{U}(d)$ be Haar distributed and take the first orthonormal basis to be the coordinate basis and the second to consist of the columns of $U$. Is the following strict inequality true with Haar probability one among non-mutually-unbiased Kirkwood–Dirac representations?\n\n$$\n\\min_{\\psi\\in\\mathbb C^d,\\ \\|\\psi\\|_2=1} F_U(\\psi\\psi^\\dagger)\n<\n\\min_{\\rho\\in E_+(U)} F_U(\\rho).\n$$\n\nHere $F_U$ is the sum of the two marginal Shannon entropies, and $E_+(U)$ is the set of all Kirkwood–Dirac nonnegative density matrices, including mixed states.",
+          "title": "The generic marginal entropy gap for Kirkwood–Dirac representations",
+          "value": "The conjecture asks whether constraining states to have nonnegative Kirkwood–Dirac coordinates raises the minimum marginal uncertainty for almost every choice of two bases."
+        },
+        "zh": {
+          "statement": "任取整数 $d\\ge 2$。令 $U\\in\\mathrm{U}(d)$ 服从 Haar 分布，取坐标基为第一组正交归一基，取 $U$ 的列向量为第二组正交归一基。在非互无偏的 Kirkwood–Dirac 表示中，下列严格不等式是否以 Haar 概率一成立？\n\n$$\n\\min_{\\psi\\in\\mathbb C^d,\\ \\|\\psi\\|_2=1} F_U(\\psi\\psi^\\dagger)\n<\n\\min_{\\rho\\in E_+(U)} F_U(\\rho).\n$$\n\n这里 $F_U$ 是两组边缘 Shannon 熵之和，$E_+(U)$ 是所有 Kirkwood–Dirac 非负密度矩阵组成的集合，包含其中的混态。",
+          "title": "Kirkwood–Dirac 表示中几乎必然成立的边缘熵差距",
+          "value": "这一猜想刻画对几乎每一对测量基，要求 Kirkwood–Dirac 坐标非负是否会严格提高可达到的最小边缘不确定性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonathan J. Thio",
+          "Stephan De Bièvre",
+          "Crispin H. W. Barnes",
+          "David R. M. Arvidsson-Shukur"
+        ],
+        "locator": "Appendix B, page eight, left column, the conjecture after Equation B ten referring back to Equation B six. See also the discussion on page five.",
+        "path": "README.md",
+        "prior_credit": "The four authors posed the strict marginal entropy comparison and provided numerical evidence. Langrenez and coauthors proved the almost sure convex hull description cited in the appendix. Thio and coauthors used it to obtain the equality of the constrained entropy minima.",
+        "revision": "30f4b35410f215773f58c48fc654794b15ba8f50",
+        "sha256": "c1d3817c0ea52eb08a18b403632e1d9186775a41c8dece0a4626df317359f730"
+      },
+      "state": "preparing",
+      "target_digest": "ab75944b3df89a2cfc819cb60d7a4c11b5a2eb39b05df93c00a4262351d2a82d"
+    }
+  }
 }
