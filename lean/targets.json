@@ -34,11 +34,11 @@
         "locator": "Appendix B, page eight, left column, the conjecture after Equation B ten referring back to Equation B six. See also the discussion on page five.",
         "path": "README.md",
         "prior_credit": "The four authors posed the strict marginal entropy comparison and provided numerical evidence. Langrenez and coauthors proved the almost sure convex hull description cited in the appendix. Thio and coauthors used it to obtain the equality of the constrained entropy minima.",
-        "revision": "30f4b35410f215773f58c48fc654794b15ba8f50",
-        "sha256": "c1d3817c0ea52eb08a18b403632e1d9186775a41c8dece0a4626df317359f730"
+        "revision": "c3fa6e22141a5ce4b63b668966430614593e8535",
+        "sha256": "17a1119b724596451e1086ae889558b4325316831ef788ed207b582849a06766"
       },
       "state": "preparing",
-      "target_digest": "ab75944b3df89a2cfc819cb60d7a4c11b5a2eb39b05df93c00a4262351d2a82d"
+      "target_digest": "2d24c7e27c547096f83f207d540703a0a4bbf814c1871784c92725979d5d075f"
     }
   }
 }
