@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included. In dimension one every orthonormal basis pair is mutually unbiased.",
+      "clause": "dimension-and-bases",
+      "conclusion": "The statement concerns a probability law on the complex unitary group of the chosen dimension.",
+      "definitions": "The finite index type fixes the dimension and orthonormality of the columns gives the unitary equation.",
+      "dependencies": "Common unitary change of coordinates preserves inner products and the trace pairing of KD coordinates and Born weights.",
+      "hypotheses": "Using the first basis as coordinates identifies each possible second basis with a unitary matrix.",
+      "nonvacuity": "The identity belongs to each unitary group, and a perturbation with all entries nonzero can retain nonuniform squared overlaps.",
+      "quantifiers": "Every integer dimension at least two receives a separate instance of the statement.",
+      "scope_and_credit": "Equation B Six supplies the objective and the page-eight paragraph proposes probability one. The range two through seven describes the experiment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero entry excludes a matrix. A mutually unbiased matrix has every squared overlap equal to the reciprocal dimension and is also excluded.",
+      "clause": "eligible-overlaps",
+      "conclusion": "A matrix can contribute to the bad set only if it meets the two overlap requirements.",
+      "definitions": "The overlap modulus squared is the complex squared norm and the mutually unbiased value is the real reciprocal dimension.",
+      "dependencies": "Equation Seventeen defines the overlap parameter. The following sentences give the informational-completeness and mutually-unbiased criteria.",
+      "hypotheses": "Both overlap requirements apply to the unitary in the exceptional event.",
+      "nonvacuity": "In each dimension at least two, unitary matrices near the identity can have nonzero entries throughout and retain a squared diagonal overlap above the reciprocal dimension.",
+      "quantifiers": "Every entry must be nonzero. A single pair witnesses failure of mutual unbiasedness.",
+      "scope_and_credit": "The original conjecture restricts to non-mutually-unbiased KD representations with the overlap convention of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues are allowed, so the admissible set can contain rank-one projectors.",
+      "clause": "density-matrices",
+      "conclusion": "The state predicate admits every density matrix regardless of rank, subject to the later KD-positive condition.",
+      "definitions": "Matrix positive semidefiniteness includes Hermiticity and the complex order provides the quadratic-form nonnegativity condition.",
+      "dependencies": "ComplexOrder makes the source convention available for positive semidefinite complex matrices.",
+      "hypotheses": "A candidate density state has positive semidefinite matrix and trace one.",
+      "nonvacuity": "The normalized identity and every unit-vector projector satisfy the density requirements.",
+      "quantifiers": "The density predicate applies to each complex matrix in the right-hand optimization.",
+      "scope_and_credit": "The density matrices used to form Equation B Six are defined in the source setup around Equation Nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonnegative real interval includes zero and excludes numbers with nonzero imaginary part.",
+      "clause": "kd-coordinates",
+      "conclusion": "Every coordinate has zero imaginary part and nonnegative real part, giving the paper’s KD-positive density set.",
+      "definitions": "Conjugate the overlap and multiply it by the matching entry of the state times the transition unitary.",
+      "dependencies": "Expanding the trace of the state times the adjoint of the ordered pair of basis projectors gives the displayed factor order.",
+      "hypotheses": "KD positivity and density both constrain the witnesses and the domain of the right-hand lower bound.",
+      "nonvacuity": "A coordinate-basis projector produces squared overlap moduli in one row of its KD table and zeros elsewhere.",
+      "quantifiers": "For each state and for every ordered pair of basis indices, the inner sum ranges over the entire intermediate basis.",
+      "scope_and_credit": "Equations Nine and Seventeen define the coordinates. Page two describes positivity after Equation Twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights contribute zero according to the continuous extension of the entropy summand.",
+      "clause": "born-marginals-and-entropy",
+      "conclusion": "Adding both marginal entropies gives the single real function used by the two minimum problems.",
+      "definitions": "Born probabilities are the real diagonal entries of the state in the two bases. Shannon entropy applies the negative probability-logarithm summand.",
+      "dependencies": "Equation Eighteen supplies the Born marginals. Real.negMulLog supplies the natural-log Shannon term.",
+      "hypotheses": "A trace-one positive semidefinite matrix supplies normalized nonnegative real entries in each basis.",
+      "nonvacuity": "Basis projectors give a deterministic distribution in one basis and squared overlaps summing to one in the other.",
+      "quantifiers": "Each Shannon entropy sums over every outcome in its own finite measurement basis.",
+      "scope_and_credit": "Equation B Six uses the marginal objective on both sides. Equation B Ten also discusses a constrained joint entropy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A change of global phase produces the same projector and leaves its marginal probabilities unchanged.",
+      "clause": "pure-minimum",
+      "conclusion": "Evaluating the common entropy sum on all such projectors gives the attained pure-state minimum.",
+      "definitions": "The pure density matrix is the rank-one projector with entries given by a component times the conjugate of another component.",
+      "dependencies": "The normalized projector translates the ket-bra notation in the left domain of Equation B Six.",
+      "hypotheses": "Unit norm requires the sum of squared complex component moduli to equal one.",
+      "nonvacuity": "The unit sphere is nonempty and compact, and the objective is continuous with the zero entropy convention.",
+      "quantifiers": "The left domain contains all unit complex vectors and its minimum has a witness and a universal lower bound.",
+      "scope_and_credit": "The paper expressly says the left minimization ranges over all pure states after Equation B Ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal minima fail the strict comparison. An eligible unitary with equal minima belongs to the bad set.",
+      "clause": "kd-minimum-and-strict-direction",
+      "conclusion": "The attained pure-state minimum is strictly smaller than the attained KD-positive density minimum.",
+      "definitions": "Both optimization problems use the marginal entropy sum. The right-hand domain contains every KD-positive density matrix.",
+      "dependencies": "The witnesses and bounds express attainment without a convex hull assumption in the Lean target.",
+      "hypotheses": "On the constrained side, density and coordinate positivity apply to both the witness and the universally quantified feasible states.",
+      "nonvacuity": "The feasible domains are nonempty and compact. Coordinate-basis projectors supply feasible states and the objective is continuous.",
+      "quantifiers": "The two real minimum values have separate attaining witnesses and lower bounds covering their entire domains.",
+      "scope_and_credit": "The strict direction follows Equation B Six. The authors support the generic strict direction numerically in Equation B Ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ineligible matrices are outside the failure set. Eligible failures can occur on a set of Haar measure zero.",
+      "clause": "haar-probability-one",
+      "conclusion": "Only unitary matrices that satisfy both overlap conditions and fail the strict comparison are included in the null event.",
+      "definitions": "Matrix.of keeps the entries of its input and selects ordinary matrix multiplication in the pushforward map.",
+      "dependencies": "The unitary group is closed and matrix multiplication continuous, so restricting the supported invariant probability gives its normalized Haar law by uniqueness.",
+      "hypotheses": "The mass of the unitary set equals the total mass, and all unitary left translations preserve the measure.",
+      "nonvacuity": "Normalized Haar probability on the compact group extends by pushforward along the inclusion and has total mass one.",
+      "quantifiers": "For each dimension the measure has total mass one and is invariant under left multiplication by every unitary.",
+      "scope_and_credit": "After Equation B Ten, the original authors specify probability one for the strict comparison of Equation B Six.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7ab0a063ba84e6ef35107b8f813441c8ae8340f9e0ebcb2b952032f074363683",
+  "repository": "lean4human/L4H-20261212-005423-BDE6-GenericKirkwoodDiracMarginalEntropyGap",
+  "reviewer_operation": "site-review-tNMOYLkmGGdhfwsUrP0HAXTEuUW0ondhmo-zzyFxRZE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Appendix B explicitly links the conjecture after Equation B Ten to Equation B Six. The latter compares one marginal sum over all pure projectors and over all Kirkwood–Dirac nonnegative density matrices. The audit covers both domains, the unitary overlap assumptions, both marginals, the entropy convention, two attained minima, the strict comparison and the normalized Haar failure event.",
+  "source_digest": "17a1119b724596451e1086ae889558b4325316831ef788ed207b582849a06766",
+  "target_id": "proposition"
+}
