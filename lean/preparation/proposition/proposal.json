@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix any integer $d\\ge 2$. Let $U\\in\\mathrm{U}(d)$ be Haar distributed and take the first orthonormal basis to be the coordinate basis and the second to consist of the columns of $U$. Is the following strict inequality true with Haar probability one among non-mutually-unbiased Kirkwood–Dirac representations?",
+      "id": "dimension-and-bases",
+      "lean_fragment": "  ∀ d : ℕ, 2 ≤ d →\n    let M := Matrix (Fin d) (Fin d) ℂ\n    let unitaries : Set M := {U | U.conjTranspose * U = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The transition matrix is unitary. The representation uses nonzero overlaps $U_{ij}\\ne 0$ for all $i,j$. The bases are non-mutually unbiased when $|U_{ij}|^2\\ne 1/d$ for at least one pair $i,j$.",
+      "id": "eligible-overlaps",
+      "lean_fragment": "    let nonMub := fun (U : M) =>\n      ∃ i j : Fin d, Complex.normSq (U i j) ≠ (d : ℝ)⁻¹\n    let nonzeroOverlaps := fun (U : M) =>\n      ∀ i j : Fin d, U i j ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix satisfies $\\rho=\\rho^\\dagger$, $\\rho\\succeq 0$, and $\\operatorname{tr}\\rho=1$. For $1\\le i,j\\le d$ the Kirkwood–Dirac coordinate is",
+      "id": "density-matrices",
+      "lean_fragment": "    let isDensity := fun (ρ : M) =>\n      ρ.PosSemidef ∧ Matrix.trace ρ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix satisfies $\\rho=\\rho^\\dagger$, $\\rho\\succeq 0$, and $\\operatorname{tr}\\rho=1$. For $1\\le i,j\\le d$ the Kirkwood–Dirac coordinate is\n$$\nQ^U_{ij}(\\rho)=\\overline{U_{ij}}\\,(\\rho U)_{ij}.\n$$\nThe set $E_+(U)$ consists of the density matrices with every $Q^U_{ij}(\\rho)\\in[0,\\infty)\\subset\\mathbb C$. The two Born probability distributions are $p_i=\\rho_{ii}$ and $q_j=(U^\\dagger\\rho U)_{jj}$. Write $F_U(\\rho)=H(p)+H(q)$, where $H(r)=-\\sum_k r_k\\log r_k$ with natural logarithms and $0\\log 0=0$.",
+      "id": "kd-coordinates",
+      "lean_fragment": "    let isKDPositive := fun (U ρ : M) =>\n      ∀ i j : Fin d,\n        let q := star (U i j) * Finset.univ.sum (fun k => ρ i k * U k j)\n        q.im = 0 ∧ 0 ≤ q.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $E_+(U)$ consists of the density matrices with every $Q^U_{ij}(\\rho)\\in[0,\\infty)\\subset\\mathbb C$. The two Born probability distributions are $p_i=\\rho_{ii}$ and $q_j=(U^\\dagger\\rho U)_{jj}$. Write $F_U(\\rho)=H(p)+H(q)$, where $H(r)=-\\sum_k r_k\\log r_k$ with natural logarithms and $0\\log 0=0$.",
+      "id": "born-marginals-and-entropy",
+      "lean_fragment": "    let shannon := fun (p : Fin d → ℝ) =>\n      Finset.univ.sum (fun i => Real.negMulLog (p i))\n    let marginalEntropy := fun (U ρ : M) =>\n      shannon (fun i => (ρ i i).re) +\n        shannon (fun j => ((U.conjTranspose * ρ * U) j j).re)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\min_{\\psi\\in\\mathbb C^d,\\ \\|\\psi\\|_2=1} F_U(\\psi\\psi^\\dagger)\n<\n\\min_{\\rho\\in E_+(U)} F_U(\\rho).\n$$\n\nHere $F_U$ is the sum of the two marginal Shannon entropies, and $E_+(U)$ is the set of all Kirkwood–Dirac nonnegative density matrices, including mixed states.",
+      "id": "pure-minimum",
+      "lean_fragment": "    let isUnitVector := fun (ψ : Fin d → ℂ) =>\n      Finset.univ.sum (fun i => Complex.normSq (ψ i)) = 1\n    let projector := fun (ψ : Fin d → ℂ) =>\n      ((fun i j => ψ i * star (ψ j)) : M)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\min_{\\psi\\in\\mathbb C^d,\\ \\|\\psi\\|_2=1} F_U(\\psi\\psi^\\dagger)\n<\n\\min_{\\rho\\in E_+(U)} F_U(\\rho).\n$$\n\nHere $F_U$ is the sum of the two marginal Shannon entropies, and $E_+(U)$ is the set of all Kirkwood–Dirac nonnegative density matrices, including mixed states.",
+      "id": "kd-minimum-and-strict-direction",
+      "lean_fragment": "    let strictGap := fun (U : M) =>\n      ∃ pureMin kdMin : ℝ,\n        (∃ ψ : Fin d → ℂ,\n          isUnitVector ψ ∧ marginalEntropy U (projector ψ) = pureMin) ∧\n        (∀ ψ : Fin d → ℂ,\n          isUnitVector ψ → pureMin ≤ marginalEntropy U (projector ψ)) ∧\n        (∃ ρ : M, isDensity ρ ∧ isKDPositive U ρ ∧ marginalEntropy U ρ = kdMin) ∧\n        (∀ ρ : M, isDensity ρ → isKDPositive U ρ → kdMin ≤ marginalEntropy U ρ) ∧\n        pureMin < kdMin",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Probability one means that the set of eligible transition matrices where the displayed inequality fails has measure zero for normalized Haar measure on $\\mathrm{U}(d)$, for each $d\\ge 2$.",
+      "id": "haar-probability-one",
+      "lean_fragment": "    let leftTranslate (U : M) (V : Fin d → Fin d → ℂ) : Fin d → Fin d → ℂ :=\n      (U * (V : M) : M)\n    ∃ haar : MeasureTheory.Measure (Fin d → Fin d → ℂ),\n      haar Set.univ = 1 ∧ haar unitaries = 1 ∧\n      (∀ U ∈ unitaries, MeasureTheory.Measure.map (leftTranslate U) haar = haar) ∧\n      haar {U : M | U ∈ unitaries ∧ nonzeroOverlaps U ∧ nonMub U ∧ ¬ strictGap U} = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-30f4b35410f215773f58c48fc654794b15ba8f50",
+  "reading": {
+    "en": {
+      "contribution": "The target uses a Haar random unitary in every finite dimension at least two. It specifies both attained minima and requires a set of measure zero for eligible matrices where the strict comparison fails.",
+      "credit": "Jonathan J. Thio, Stephan De Bièvre, Crispin H. W. Barnes, and David R. M. Arvidsson-Shukur posed the conjecture and gave numerical evidence. Appendix B credits Christopher Langrenez and coauthors for the almost sure convex hull description of Kirkwood–Dirac positive states.",
+      "motivation": "Two orthonormal measurements give two probability distributions for a quantum state. The conjecture asks whether requiring nonnegative Kirkwood–Dirac coordinates gives a strictly higher minimum sum of marginal Shannon entropies than the minimum over pure states for almost every eligible pair of bases.",
+      "statement": "Fix any integer $d\\ge 2$. Let $U\\in\\mathrm{U}(d)$ be Haar distributed and take the first orthonormal basis to be the coordinate basis and the second to consist of the columns of $U$. Is the following strict inequality true with Haar probability one among non-mutually-unbiased Kirkwood–Dirac representations?\n\n$$\n\\min_{\\psi\\in\\mathbb C^d,\\ \\|\\psi\\|_2=1} F_U(\\psi\\psi^\\dagger)\n<\n\\min_{\\rho\\in E_+(U)} F_U(\\rho).\n$$\n\nHere $F_U$ is the sum of the two marginal Shannon entropies, and $E_+(U)$ is the set of all Kirkwood–Dirac nonnegative density matrices, including mixed states.",
+      "title": "The generic marginal entropy gap for Kirkwood–Dirac representations"
+    },
+    "zh": {
+      "contribution": "目标在每个至少为二的有限维数使用服从 Haar 分布的酉矩阵，要求两侧最小值均可达，并要求符合条件而不满足严格比较的矩阵构成零测集。",
+      "credit": "Jonathan J. Thio、Stephan De Bièvre、Crispin H. W. Barnes 和 David R. M. Arvidsson-Shukur 提出猜想并报告数值证据。附录 B 把 Kirkwood–Dirac 非负态几乎必然由基投影凸包描述的定理归于 Christopher Langrenez 等人。",
+      "motivation": "两组正交归一测量分别给出一个概率分布。猜想询问对几乎每对符合条件的基，限制 Kirkwood–Dirac 坐标非负是否使边缘 Shannon 熵和的最小值严格高于所有纯态上的最小值。",
+      "statement": "任取整数 $d\\ge 2$。令 $U\\in\\mathrm{U}(d)$ 服从 Haar 分布，取坐标基为第一组正交归一基，取 $U$ 的列向量为第二组正交归一基。在非互无偏的 Kirkwood–Dirac 表示中，下列严格不等式是否以 Haar 概率一成立？\n\n$$\n\\min_{\\psi\\in\\mathbb C^d,\\ \\|\\psi\\|_2=1} F_U(\\psi\\psi^\\dagger)\n<\n\\min_{\\rho\\in E_+(U)} F_U(\\rho).\n$$\n\n这里 $F_U$ 是两组边缘 Shannon 熵之和，$E_+(U)$ 是所有 Kirkwood–Dirac 非负密度矩阵组成的集合，包含其中的混态。",
+      "title": "Kirkwood–Dirac 表示中几乎必然成立的边缘熵差距"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-005423-BDE6-GenericKirkwoodDiracMarginalEntropyGap",
+  "review_scope": {
+    "boundary_cases": "Dimension two is included. Zero overlaps and mutual unbiasedness exclude matrices from the failure event. Zero probabilities and zero Kirkwood–Dirac coordinates are allowed.",
+    "correspondence": {
+      "conclusion": "The attained minimum of the marginal entropy sum over all pure states is strictly below the attained minimum of the same function over all Kirkwood–Dirac nonnegative density matrices almost everywhere on the eligible domain.",
+      "correspondence": "The target specifies each minimum by a witness and its global lower bound. Its failure event measures precisely the eligible unitary matrices for which that strict comparison fails.",
+      "definitions": "The trace and ordered projections of Equations Nine and Seventeen give the conjugated basis overlap times the corresponding entry of the density matrix times the transition matrix. Equation Eighteen supplies the Born marginals.",
+      "hypotheses": "The dimension is finite and at least two. The unitary transition has all nonzero overlaps and at least one squared overlap differs from the inverse dimension.",
+      "reviewer": "site-review-0RVE_YUWiQbks3w8a1hQDIyv2nos875xuvx18Oul-B8",
+      "scope": "The target covers the strict marginal comparison in Equation B six. The constrained entropy equality around Equation B ten and the fixed-purity questions of Appendix A address other comparisons.",
+      "source_statement": "Appendix B on printed page eight states the probability-one conjecture after Equation B ten and expressly identifies Equation B six as the property at issue."
+    },
+    "dependencies": "The Lean target uses Mathlib for matrices, sums, the real logarithmic term and measures. The Appendix B conjecture belongs to the preprint authors. Reference fifty-two supports the separate convex hull characterization.",
+    "domains": "The setup uses finite complex coordinate space, square complex state and transition matrices, and two real Born probability distributions.",
+    "nonvacuity": "The unit sphere and the Kirkwood–Dirac nonnegative state domain contain basis state witnesses. They are compact, and the marginal entropy objective is continuous on them. Eligibility has full Haar measure since each squared entry has a continuous distribution.",
+    "preparer": "site-publication-30f4b35410f215773f58c48fc654794b15ba8f50",
+    "reviewer": "site-review-0RVE_YUWiQbks3w8a1hQDIyv2nos875xuvx18Oul-B8",
+    "source_sha256": "c1d3817c0ea52eb08a18b403632e1d9186775a41c8dece0a4626df317359f730",
+    "target_digest": "ab75944b3df89a2cfc819cb60d7a4c11b5a2eb39b05df93c00a4262351d2a82d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonathan J. Thio",
+      "Stephan De Bièvre",
+      "Crispin H. W. Barnes",
+      "David R. M. Arvidsson-Shukur"
+    ],
+    "locator": "Appendix B, page eight, left column, the conjecture after Equation B ten referring back to Equation B six. See also the discussion on page five.",
+    "path": "README.md",
+    "prior_credit": "The four authors posed the strict marginal entropy comparison and provided numerical evidence. Langrenez and coauthors proved the almost sure convex hull description cited in the appendix. Thio and coauthors used it to obtain the equality of the constrained entropy minima.",
+    "revision": "30f4b35410f215773f58c48fc654794b15ba8f50",
+    "sha256": "c1d3817c0ea52eb08a18b403632e1d9186775a41c8dece0a4626df317359f730"
+  },
+  "source_digest": "c1d3817c0ea52eb08a18b403632e1d9186775a41c8dece0a4626df317359f730",
+  "sources": {
+    "README.md": {
+      "sha256": "c1d3817c0ea52eb08a18b403632e1d9186775a41c8dece0a4626df317359f730"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d →\n    let M := Matrix (Fin d) (Fin d) ℂ\n    let unitaries : Set M := {U | U.conjTranspose * U = 1}\n    let nonMub := fun (U : M) =>\n      ∃ i j : Fin d, Complex.normSq (U i j) ≠ (d : ℝ)⁻¹\n    let nonzeroOverlaps := fun (U : M) =>\n      ∀ i j : Fin d, U i j ≠ 0\n    let isDensity := fun (ρ : M) =>\n      ρ.PosSemidef ∧ Matrix.trace ρ = 1\n    let isUnitVector := fun (ψ : Fin d → ℂ) =>\n      Finset.univ.sum (fun i => Complex.normSq (ψ i)) = 1\n    let projector := fun (ψ : Fin d → ℂ) =>\n      ((fun i j => ψ i * star (ψ j)) : M)\n    let isKDPositive := fun (U ρ : M) =>\n      ∀ i j : Fin d,\n        let q := star (U i j) * Finset.univ.sum (fun k => ρ i k * U k j)\n        q.im = 0 ∧ 0 ≤ q.re\n    let shannon := fun (p : Fin d → ℝ) =>\n      Finset.univ.sum (fun i => Real.negMulLog (p i))\n    let marginalEntropy := fun (U ρ : M) =>\n      shannon (fun i => (ρ i i).re) +\n        shannon (fun j => ((U.conjTranspose * ρ * U) j j).re)\n    let strictGap := fun (U : M) =>\n      ∃ pureMin kdMin : ℝ,\n        (∃ ψ : Fin d → ℂ,\n          isUnitVector ψ ∧ marginalEntropy U (projector ψ) = pureMin) ∧\n        (∀ ψ : Fin d → ℂ,\n          isUnitVector ψ → pureMin ≤ marginalEntropy U (projector ψ)) ∧\n        (∃ ρ : M, isDensity ρ ∧ isKDPositive U ρ ∧ marginalEntropy U ρ = kdMin) ∧\n        (∀ ρ : M, isDensity ρ → isKDPositive U ρ → kdMin ≤ marginalEntropy U ρ) ∧\n        pureMin < kdMin\n    let leftTranslate (U : M) (V : Fin d → Fin d → ℂ) : Fin d → Fin d → ℂ :=\n      (U * (V : M) : M)\n    ∃ haar : MeasureTheory.Measure (Fin d → Fin d → ℂ),\n      haar Set.univ = 1 ∧ haar unitaries = 1 ∧\n      (∀ U ∈ unitaries, MeasureTheory.Measure.map (leftTranslate U) haar = haar) ∧\n      haar {U : M | U ∈ unitaries ∧ nonzeroOverlaps U ∧ nonMub U ∧ ¬ strictGap U} = 0\n",
+    "state": "preparing",
+    "target_digest": "ab75944b3df89a2cfc819cb60d7a4c11b5a2eb39b05df93c00a4262351d2a82d"
+  },
+  "target_id": "proposition"
+}
