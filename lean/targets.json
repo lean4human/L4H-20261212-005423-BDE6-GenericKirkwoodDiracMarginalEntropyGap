@@ -24,6 +24,30 @@
           "value": "这一猜想刻画对几乎每一对测量基，要求 Kirkwood–Dirac 坐标非负是否会严格提高可达到的最小边缘不确定性。"
         }
       },
+      "review": {
+        "boundary_cases": "Weight zero contributes zero to entropy. Mutual unbiasedness or a zero overlap excludes the matrix. Equality of the minima fails the strict test.",
+        "correspondence": {
+          "conclusion": "The attained pure-state marginal minimum is strictly below the attained KD-positive density-state marginal minimum except on a Haar-null eligible set.",
+          "correspondence": "Attaining states and lower bounds over the entire corresponding domains express the two minima. The complex order and the matrix constructor implement the intended density and Haar operations.",
+          "definitions": "The finite-dimensional basis projectors determine the transition unitary, complex coordinates, Born marginals and marginal Shannon entropy sum.",
+          "hypotheses": "The dimension is at least two and the unitary has no zero entry, with at least one squared overlap differing from the mutually unbiased value.",
+          "reviewer": "site-review-tNMOYLkmGGdhfwsUrP0HAXTEuUW0ondhmo-zzyFxRZE",
+          "scope": "The conjecture covers each finite dimension with normalized Haar probability. The right domain includes mixed states. The convex hull and constrained equality results give context.",
+          "source_statement": "The paragraph after Equation B Ten on page eight conjectures probability one for the strict comparison of Equation B Six."
+        },
+        "dependencies": "The target uses Mathlib complex matrices, complex order, the Shannon summand and measure pushforward. The cited convex hull result gives background in the paper.",
+        "domains": "The unitary group parametrizes basis pairs. The two state domains are pure-state projectors and all KD-positive density matrices.",
+        "evidence": {
+          "audit_sha256": "ad6542f09b5d5ad772bbc29c26d787ae4bdf7c7c71449cf11dac835f777c7741",
+          "owner_pull_request": 2,
+          "proposal_sha256": "7ab0a063ba84e6ef35107b8f813441c8ae8340f9e0ebcb2b952032f074363683"
+        },
+        "nonvacuity": "The eligible unitaries and both feasible state domains are nonempty. The measure is normalized to one.",
+        "preparer": "site-publication-c3fa6e22141a5ce4b63b668966430614593e8535",
+        "reviewer": "site-review-tNMOYLkmGGdhfwsUrP0HAXTEuUW0ondhmo-zzyFxRZE",
+        "source_sha256": "17a1119b724596451e1086ae889558b4325316831ef788ed207b582849a06766",
+        "target_digest": "2d24c7e27c547096f83f207d540703a0a4bbf814c1871784c92725979d5d075f"
+      },
       "source": {
         "authors": [
           "Jonathan J. Thio",
@@ -37,7 +61,7 @@
         "revision": "c3fa6e22141a5ce4b63b668966430614593e8535",
         "sha256": "17a1119b724596451e1086ae889558b4325316831ef788ed207b582849a06766"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2d24c7e27c547096f83f207d540703a0a4bbf814c1871784c92725979d5d075f"
     }
   }
