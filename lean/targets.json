@@ -24,6 +24,30 @@
           "value": "这一猜想刻画对几乎每一对测量基，要求 Kirkwood–Dirac 坐标非负是否会严格提高可达到的最小边缘不确定性。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two is included. Zero overlaps and mutual unbiasedness exclude matrices from the failure event. Zero probabilities and zero Kirkwood–Dirac coordinates are allowed.",
+        "correspondence": {
+          "conclusion": "The attained minimum of the marginal entropy sum over all pure states is strictly below the attained minimum of the same function over all Kirkwood–Dirac nonnegative density matrices almost everywhere on the eligible domain.",
+          "correspondence": "The target specifies each minimum by a witness and its global lower bound. Its failure event measures precisely the eligible unitary matrices for which that strict comparison fails.",
+          "definitions": "The trace and ordered projections of Equations Nine and Seventeen give the conjugated basis overlap times the corresponding entry of the density matrix times the transition matrix. Equation Eighteen supplies the Born marginals.",
+          "hypotheses": "The dimension is finite and at least two. The unitary transition has all nonzero overlaps and at least one squared overlap differs from the inverse dimension.",
+          "reviewer": "site-review-0RVE_YUWiQbks3w8a1hQDIyv2nos875xuvx18Oul-B8",
+          "scope": "The target covers the strict marginal comparison in Equation B six. The constrained entropy equality around Equation B ten and the fixed-purity questions of Appendix A address other comparisons.",
+          "source_statement": "Appendix B on printed page eight states the probability-one conjecture after Equation B ten and expressly identifies Equation B six as the property at issue."
+        },
+        "dependencies": "The Lean target uses Mathlib for matrices, sums, the real logarithmic term and measures. The Appendix B conjecture belongs to the preprint authors. Reference fifty-two supports the separate convex hull characterization.",
+        "domains": "The setup uses finite complex coordinate space, square complex state and transition matrices, and two real Born probability distributions.",
+        "evidence": {
+          "audit_sha256": "b2e5b18c468ff9b415586e3d3c7013fbb26d6dbf885c64cb11bc50cc5bedcec5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4c375c1d41efb5dbab222651c2d42e253bad38a487e12e2bee53a7a68c6f96f8"
+        },
+        "nonvacuity": "The unit sphere and the Kirkwood–Dirac nonnegative state domain contain basis state witnesses. They are compact, and the marginal entropy objective is continuous on them. Eligibility has full Haar measure since each squared entry has a continuous distribution.",
+        "preparer": "site-publication-30f4b35410f215773f58c48fc654794b15ba8f50",
+        "reviewer": "site-review-0RVE_YUWiQbks3w8a1hQDIyv2nos875xuvx18Oul-B8",
+        "source_sha256": "c1d3817c0ea52eb08a18b403632e1d9186775a41c8dece0a4626df317359f730",
+        "target_digest": "ab75944b3df89a2cfc819cb60d7a4c11b5a2eb39b05df93c00a4262351d2a82d"
+      },
       "source": {
         "authors": [
           "Jonathan J. Thio",
@@ -37,7 +61,7 @@
         "revision": "30f4b35410f215773f58c48fc654794b15ba8f50",
         "sha256": "c1d3817c0ea52eb08a18b403632e1d9186775a41c8dece0a4626df317359f730"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ab75944b3df89a2cfc819cb60d7a4c11b5a2eb39b05df93c00a4262351d2a82d"
     }
   }
